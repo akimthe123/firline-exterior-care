@@ -29,6 +29,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js");</script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -65,6 +66,7 @@
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
+  <div class="nav-scrim" hidden></div>
 
   <header class="site-header">
     <div class="wrap header-inner">
@@ -75,15 +77,25 @@
           <span>Exterior Care</span>
         </span>
       </a>
-      <nav class="nav" aria-label="Primary">
-        <a href="#services">Services</a>
-        <a href="#why-us">Why us</a>
-        <a href="#area">Service area</a>
-        <a href="#how-it-works">How it works</a>
-        <a href="#contact">Contact</a>
-        <a class="btn btn-orange" href="sms:+15035197594">Text for a quote</a>
+      <nav class="nav" id="site-nav" aria-label="Primary">
+        <a class="nav-link" href="#services">Services</a>
+        <a class="nav-link" href="#why-us">Why us</a>
+        <a class="nav-link" href="#area">Area</a>
+        <a class="nav-link" href="#how-it-works">How it works</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+        <a class="nav-link" href="#quote">Quote</a>
+        <a class="nav-link" href="#contact">Contact</a>
+        <a class="nav-action" href="tel:+15035197594">Call 503-519-7594</a>
+        <a class="nav-action nav-action-text" href="sms:+15035197594">Text 503-519-7594</a>
       </nav>
-      <a class="btn btn-orange header-cta" href="sms:+15035197594">Text us</a>
+      <a class="btn btn-orange header-cta" href="sms:+15035197594">
+        <span class="cta-short">Text us</span>
+        <span class="cta-long">Text for a quote</span>
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+        <span class="visually-hidden" data-nav-label>Open menu</span>
+        <span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
     </div>
   </header>
 
@@ -95,7 +107,8 @@
           <h1 id="hero-title">Affordable home exterior care from a hardworking local Damascus guy</h1>
           <p class="lead">Budget-friendly leaf and storm-debris cleanup, gutter cleaning, siding soft washing, and roof moss cleaning — cheaper than the big companies. Very affordable prices, free in-person quotes. Evenings and weekends available.</p>
           <div class="hero-actions">
-            <a class="btn btn-orange btn-lg" href="sms:+15035197594">Text for a free quote</a>
+            <a class="btn btn-orange btn-lg" href="#quote">Get a free quote</a>
+            <a class="btn btn-outline btn-lg" href="sms:+15035197594">Text 503-519-7594</a>
             <a class="btn btn-outline btn-lg" href="tel:+15035197594">Call 503-519-7594</a>
           </div>
         </div>
@@ -111,56 +124,110 @@
     <section class="section" id="services" aria-labelledby="services-title">
       <div class="wrap">
         <h2 id="services-title">What we do</h2>
-        <p class="section-intro">Straightforward services for homeowners who want their place to look cared for, without a big-company price.</p>
+        <p class="section-intro">Straightforward services for homeowners who want their place to look cared for, without a big-company price. Open a service for details.</p>
         <div class="cards">
-          <article class="card">
+          <article class="card reveal">
             <picture>
               <source srcset="images/service-leaves.webp" type="image/webp">
               <img src="images/service-leaves.jpg" width="800" height="418" alt="A rake gathering fallen leaves on a lawn" loading="lazy">
             </picture>
-            <div class="card-body">
-              <h3>Leaf & yard cleanup with haul-away</h3>
+            <h3 id="svc-leaves-title">
+              <button type="button" class="card-toggle" aria-expanded="false" aria-controls="svc-leaves">
+                <span class="card-copy">
+                  <span class="card-name">Leaf &amp; yard cleanup with haul-away</span>
+                  <span class="card-teaser">Leaves, yard waste, and winter storm debris, hauled away.</span>
+                </span>
+                <span class="chevron" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="card-panel" id="svc-leaves" role="region" aria-labelledby="svc-leaves-title" hidden>
               <p>We clean up leaves, yard waste, and winter storm debris around your home and haul it away, so you don’t have to deal with the piles.</p>
+              <button type="button" class="btn btn-outline-green" data-quote-service="Leaf &amp; yard cleanup with haul-away">Get a quote for this</button>
             </div>
           </article>
-          <article class="card">
-            <div class="card-body">
-              <h3>Small junk & yard-waste haul-away</h3>
+          <article class="card reveal">
+            <h3 id="svc-junk-title">
+              <button type="button" class="card-toggle" aria-expanded="false" aria-controls="svc-junk">
+                <span class="card-copy">
+                  <span class="card-name">Small junk &amp; yard-waste haul-away</span>
+                  <span class="card-teaser">Small junk, yard waste, and storm debris, hauled away.</span>
+                </span>
+                <span class="chevron" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="card-panel" id="svc-junk" role="region" aria-labelledby="svc-junk-title" hidden>
               <p>We haul away small junk, yard waste, and storm debris, so it’s gone without you having to make a dump run.</p>
+              <button type="button" class="btn btn-outline-green" data-quote-service="Small junk &amp; yard-waste haul-away">Get a quote for this</button>
             </div>
           </article>
-          <article class="card">
+          <article class="card reveal">
             <picture>
               <source srcset="images/service-siding.webp" type="image/webp">
               <img src="images/service-siding.jpg" width="800" height="384" alt="Siding being cleaned, with a clear contrast between dirty and freshly washed panels" loading="lazy">
             </picture>
-            <div class="card-body">
-              <h3>Siding soft wash & pressure washing</h3>
+            <h3 id="svc-siding-title">
+              <button type="button" class="card-toggle" aria-expanded="false" aria-controls="svc-siding">
+                <span class="card-copy">
+                  <span class="card-name">Siding soft wash &amp; pressure washing</span>
+                  <span class="card-teaser">A safe, low-pressure soft wash for siding.</span>
+                </span>
+                <span class="chevron" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="card-panel" id="svc-siding" role="region" aria-labelledby="svc-siding-title" hidden>
               <p>A safe, low-pressure soft wash that cleans your siding without harsh blasting.</p>
+              <button type="button" class="btn btn-outline-green" data-quote-service="Siding soft wash &amp; pressure washing">Get a quote for this</button>
             </div>
           </article>
-          <article class="card">
+          <article class="card reveal">
             <picture>
               <source srcset="images/service-roof.webp" type="image/webp">
               <img src="images/service-roof.jpg" width="800" height="384" alt="An asphalt shingle roof with patches of moss and debris" loading="lazy">
             </picture>
-            <div class="card-body">
-              <h3>Roof moss & shingle cleaning</h3>
+            <h3 id="svc-roof-title">
+              <button type="button" class="card-toggle" aria-expanded="false" aria-controls="svc-roof">
+                <span class="card-copy">
+                  <span class="card-name">Roof moss &amp; shingle cleaning</span>
+                  <span class="card-teaser">Soft wash for moss and buildup. Shingles are never pressure-washed.</span>
+                </span>
+                <span class="chevron" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="card-panel" id="svc-roof" role="region" aria-labelledby="svc-roof-title" hidden>
               <p>We clean moss and buildup from shingles with a soft wash. We never pressure-wash shingles.</p>
+              <button type="button" class="btn btn-outline-green" data-quote-service="Roof moss &amp; shingle cleaning">Get a quote for this</button>
             </div>
           </article>
-          <article class="card">
-            <div class="card-body">
-              <h3>Gutter cleaning</h3>
+          <article class="card reveal">
+            <h3 id="svc-gutter-title">
+              <button type="button" class="card-toggle" aria-expanded="false" aria-controls="svc-gutter">
+                <span class="card-copy">
+                  <span class="card-name">Gutter cleaning</span>
+                  <span class="card-teaser">Leaves, moss, and debris cleared so water can drain.</span>
+                </span>
+                <span class="chevron" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="card-panel" id="svc-gutter" role="region" aria-labelledby="svc-gutter-title" hidden>
               <p>We clear leaves, moss, and debris out of your gutters and downspouts so water drains the way it should through the wet season.</p>
+              <button type="button" class="btn btn-outline-green" data-quote-service="Gutter cleaning">Get a quote for this</button>
             </div>
           </article>
-          <article class="card">
-            <div class="card-body">
-              <h3>Repairs &amp; Home Maintenance</h3>
+          <article class="card reveal">
+            <h3 id="svc-repairs-title">
+              <button type="button" class="card-toggle" aria-expanded="false" aria-controls="svc-repairs">
+                <span class="card-copy">
+                  <span class="card-name">Repairs &amp; Home Maintenance</span>
+                  <span class="card-teaser">Fence repair, handyman work, home maintenance, and landscaping.</span>
+                </span>
+                <span class="chevron" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="card-panel" id="svc-repairs" role="region" aria-labelledby="svc-repairs-title" hidden>
               <p>Drywall patches, fence repair for loose boards, leaning sections, and broken pickets, plus handyman work, home maintenance, and landscaping. Very affordable prices.</p>
-              <p class="ccb-note">Fir Line Exterior Care is not licensed with the Oregon CCB.</p>
+              <button type="button" class="btn btn-outline-green" data-quote-service="Repairs &amp; Home Maintenance">Get a quote for this</button>
             </div>
+            <p class="ccb-note">Fir Line Exterior Care is not licensed with the Oregon CCB.</p>
           </article>
         </div>
       </div>
@@ -172,7 +239,7 @@
           <h2 id="why-title">Why homeowners call us</h2>
           <p class="section-intro">Fir Line Exterior Care is owner-operated by Akim, a hardworking local guy from Damascus. Akim does every job himself, and he keeps prices budget-friendly.</p>
           <div class="points">
-            <div class="point">
+            <div class="point reveal">
               <div class="icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
               </div>
@@ -181,7 +248,7 @@
                 <p>Akim handles every job himself, so the work gets done right and you always know who you’re dealing with.</p>
               </div>
             </div>
-            <div class="point">
+            <div class="point reveal">
               <div class="icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V6l-8-4zm-1 15-4-4 1.41-1.41L11 14.17l5.59-5.59L18 10l-7 7z"/></svg>
               </div>
@@ -190,7 +257,7 @@
                 <p>Akim brings years of construction experience to home exterior work around Damascus, Happy Valley, and Clackamas.</p>
               </div>
             </div>
-            <div class="point">
+            <div class="point reveal">
               <div class="icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1H6.9c.12 2.19 1.76 3.42 3.9 3.83V21h3v-2.15c2.14-.4 3.83-1.68 3.83-3.86 0-2.49-2.04-3.54-4.83-4.09z"/></svg>
               </div>
@@ -199,7 +266,7 @@
                 <p>We keep prices cheaper than the big companies, and every quote is free and done in person. There’s no set price list — you’ll know the exact cost before we start.</p>
               </div>
             </div>
-            <div class="point">
+            <div class="point reveal">
               <div class="icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
               </div>
@@ -222,20 +289,23 @@
     <section class="section" id="area" aria-labelledby="area-title">
       <div class="wrap">
         <h2 id="area-title">Where we work</h2>
-        <p class="section-intro">We serve homeowners in Damascus, Happy Valley, and Clackamas, Oregon.</p>
+        <p class="section-intro">We serve homeowners in Damascus, Happy Valley, and Clackamas, Oregon. Choose a city to start a quote there.</p>
         <div class="cities">
-          <div class="city">
+          <button type="button" class="city reveal" data-quote-city="Damascus">
             <strong>Damascus</strong>
             <span>Oregon</span>
-          </div>
-          <div class="city">
+            <span class="city-action">Start a quote</span>
+          </button>
+          <button type="button" class="city reveal" data-quote-city="Happy Valley">
             <strong>Happy Valley</strong>
             <span>Oregon</span>
-          </div>
-          <div class="city">
+            <span class="city-action">Start a quote</span>
+          </button>
+          <button type="button" class="city reveal" data-quote-city="Clackamas">
             <strong>Clackamas</strong>
             <span>Oregon</span>
-          </div>
+            <span class="city-action">Start a quote</span>
+          </button>
         </div>
       </div>
     </section>
@@ -245,17 +315,17 @@
         <h2 id="how-title">How it works</h2>
         <p class="section-intro">Getting a quote is simple. No forms to fill out — just text, call, or email.</p>
         <div class="steps">
-          <div class="step">
+          <div class="step reveal">
             <div class="step-num" aria-hidden="true">1</div>
             <h3>Text, call, or email us</h3>
             <p>Tell us what you need and where you are. We’ll get back to you and set a time to come out.</p>
           </div>
-          <div class="step">
+          <div class="step reveal">
             <div class="step-num" aria-hidden="true">2</div>
             <h3>Get a free in-person quote</h3>
             <p>We quote every job in person, so you’ll know the exact price before we start. There’s no set price list.</p>
           </div>
-          <div class="step">
+          <div class="step reveal">
             <div class="step-num" aria-hidden="true">3</div>
             <h3>Akim does the job himself</h3>
             <p>As the owner, Akim handles the work personally, on evenings or weekends that work for you.</p>
@@ -264,24 +334,173 @@
       </div>
     </section>
 
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <h2 id="faq-title">Questions</h2>
+        <p class="section-intro">A few answers before you reach out.</p>
+        <div class="faq-list">
+          <div class="faq-item reveal">
+            <h3 id="faq-q1">
+              <button type="button" class="faq-toggle" aria-expanded="false" aria-controls="faq-a1">
+                <span>How do I get a free quote?</span>
+                <span class="chevron" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-a1" role="region" aria-labelledby="faq-q1" hidden>
+              <p>Text or call 503-519-7594, or email akimindyushkin@gmail.com. The quote helper on this page can start that text or email for you. Nothing is sent until you send it from your own app. We quote every job in person, and there’s no set price list — you’ll know the exact cost before we start.</p>
+            </div>
+          </div>
+          <div class="faq-item reveal">
+            <h3 id="faq-q2">
+              <button type="button" class="faq-toggle" aria-expanded="false" aria-controls="faq-a2">
+                <span>Where do you work?</span>
+                <span class="chevron" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-a2" role="region" aria-labelledby="faq-q2" hidden>
+              <p>We serve homeowners in Damascus, Happy Valley, and Clackamas, Oregon.</p>
+            </div>
+          </div>
+          <div class="faq-item reveal">
+            <h3 id="faq-q3">
+              <button type="button" class="faq-toggle" aria-expanded="false" aria-controls="faq-a3">
+                <span>Who does the work?</span>
+                <span class="chevron" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-a3" role="region" aria-labelledby="faq-q3" hidden>
+              <p>Fir Line Exterior Care is owner-operated by Akim, a hardworking local guy from Damascus. Akim does every job himself.</p>
+            </div>
+          </div>
+          <div class="faq-item reveal">
+            <h3 id="faq-q4">
+              <button type="button" class="faq-toggle" aria-expanded="false" aria-controls="faq-a4">
+                <span>When can you come out?</span>
+                <span class="chevron" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-a4" role="region" aria-labelledby="faq-q4" hidden>
+              <p>Evenings and weekends are available, so you can get a quote or get the job done around a full-time schedule.</p>
+            </div>
+          </div>
+          <div class="faq-item reveal">
+            <h3 id="faq-q5">
+              <button type="button" class="faq-toggle" aria-expanded="false" aria-controls="faq-a5">
+                <span>Do you pressure-wash roofs?</span>
+                <span class="chevron" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-a5" role="region" aria-labelledby="faq-q5" hidden>
+              <p>Roof moss and shingle cleaning is a soft wash. We never pressure-wash shingles. Siding is cleaned with a safe, low-pressure soft wash.</p>
+            </div>
+          </div>
+          <div class="faq-item reveal">
+            <h3 id="faq-q6">
+              <button type="button" class="faq-toggle" aria-expanded="false" aria-controls="faq-a6">
+                <span>Are you licensed with the Oregon CCB?</span>
+                <span class="chevron" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-a6" role="region" aria-labelledby="faq-q6" hidden>
+              <p>Fir Line Exterior Care is not licensed with the Oregon CCB.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="quote" aria-labelledby="quote-title">
+      <div class="wrap">
+        <h2 id="quote-title">Get a free quote</h2>
+        <p class="section-intro">Pick what you need and your city. Then text or call 503-519-7594, or email akimindyushkin@gmail.com. Nothing is sent until you send it from your own app. Quotes are free and done in person, and there’s no set price list.</p>
+        <form class="quote-card reveal" id="quote-wizard" action="#quote" novalidate onsubmit="return false">
+          <ol class="quote-dots" aria-hidden="true">
+            <li class="is-current" data-dot="1"></li>
+            <li data-dot="2"></li>
+            <li data-dot="3"></li>
+          </ol>
+          <fieldset class="quote-step" data-step="1">
+            <legend>
+              <span class="quote-step-title" tabindex="-1"><span class="visually-hidden">Step 1 of 3. </span>What do you need done?</span>
+            </legend>
+            <div class="choices choices-services">
+              <label class="choice"><input type="checkbox" name="service" value="Leaf &amp; yard cleanup with haul-away"> <span>Leaf &amp; yard cleanup with haul-away</span></label>
+              <label class="choice"><input type="checkbox" name="service" value="Small junk &amp; yard-waste haul-away"> <span>Small junk &amp; yard-waste haul-away</span></label>
+              <label class="choice"><input type="checkbox" name="service" value="Siding soft wash &amp; pressure washing"> <span>Siding soft wash &amp; pressure washing</span></label>
+              <label class="choice"><input type="checkbox" name="service" value="Roof moss &amp; shingle cleaning"> <span>Roof moss &amp; shingle cleaning</span></label>
+              <label class="choice"><input type="checkbox" name="service" value="Gutter cleaning"> <span>Gutter cleaning</span></label>
+              <label class="choice"><input type="checkbox" name="service" value="Repairs &amp; Home Maintenance"> <span>Repairs &amp; Home Maintenance</span></label>
+            </div>
+            <p class="quote-error" role="alert"></p>
+            <div class="quote-actions">
+              <button type="button" class="btn btn-orange" data-quote-next>Continue</button>
+            </div>
+          </fieldset>
+          <fieldset class="quote-step" data-step="2" hidden>
+            <legend>
+              <span class="quote-step-title" tabindex="-1"><span class="visually-hidden">Step 2 of 3. </span>Where is the property?</span>
+            </legend>
+            <div class="choices choices-city">
+              <label class="choice"><input type="radio" name="city" value="Damascus"> <span>Damascus</span></label>
+              <label class="choice"><input type="radio" name="city" value="Happy Valley"> <span>Happy Valley</span></label>
+              <label class="choice"><input type="radio" name="city" value="Clackamas"> <span>Clackamas</span></label>
+            </div>
+            <p class="quote-error" role="alert"></p>
+            <div class="quote-actions">
+              <button type="button" class="btn btn-outline-green" data-quote-back>Back</button>
+              <button type="button" class="btn btn-orange" data-quote-next>Continue</button>
+            </div>
+          </fieldset>
+          <div class="quote-step" data-step="3" hidden>
+            <h3 class="quote-step-title" tabindex="-1"><span class="visually-hidden">Step 3 of 3. </span>How should we reach you?</h3>
+            <p class="quote-summary" id="quote-summary"></p>
+            <div class="quote-note-head">
+              <label for="quote-note">Anything else we should know? <span class="optional">(optional)</span></label>
+              <span class="quote-count" id="quote-count">0/180</span>
+            </div>
+            <textarea id="quote-note" maxlength="180" rows="3" aria-describedby="quote-note-hint"></textarea>
+            <p class="quote-hint" id="quote-note-hint">Added to your text or email. 180 characters maximum.</p>
+            <div class="quote-send">
+              <a class="send-primary" id="quote-text" href="sms:+15035197594">
+                <span class="send-label">Text</span>
+                <span>Text this request</span>
+              </a>
+              <a class="send-secondary" id="quote-call" href="tel:+15035197594">
+                <span class="send-label">Call</span>
+                <span>503-519-7594</span>
+              </a>
+              <a class="send-secondary" id="quote-email" href="mailto:akimindyushkin@gmail.com?subject=Free%20Quote%20Request">
+                <span class="send-label">Email</span>
+                <span>Email this request</span>
+              </a>
+            </div>
+            <button type="button" class="btn btn-outline-green quote-back" data-quote-back>Back</button>
+          </div>
+        </form>
+        <noscript>
+          <p>To request a quote, text or call 503-519-7594, or email akimindyushkin@gmail.com.</p>
+        </noscript>
+      </div>
+    </section>
+
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="wrap">
         <h2 id="contact-title">Request a free quote</h2>
-        <p class="section-intro">Call or text us, send an email, or reach us on Facebook. We’ll come out and quote the job in person.</p>
+        <p class="section-intro">Call or text us, send an email, or reach us on Facebook. You can also use the quote helper above to draft a message. We’ll come out and quote the job in person.</p>
         <div class="contact-grid">
-          <a class="contact-card" href="sms:+15035197594">
+          <a class="contact-card reveal" href="sms:+15035197594">
             <span class="label">Text</span>
             <strong>503-519-7594</strong>
           </a>
-          <a class="contact-card" href="tel:+15035197594">
+          <a class="contact-card reveal" href="tel:+15035197594">
             <span class="label">Call</span>
             <strong>503-519-7594</strong>
           </a>
-          <a class="contact-card" href="mailto:akimindyushkin@gmail.com?subject=Free%20Quote%20Request">
+          <a class="contact-card reveal" href="mailto:akimindyushkin@gmail.com?subject=Free%20Quote%20Request">
             <span class="label">Email</span>
             <strong>akimindyushkin@gmail.com</strong>
           </a>
-          <a class="contact-card" href="https://www.facebook.com/profile.php?id=61596500682869" rel="noopener noreferrer" target="_blank">
+          <a class="contact-card reveal" href="https://www.facebook.com/profile.php?id=61596500682869" rel="noopener noreferrer" target="_blank">
             <span class="label">Facebook</span>
             <strong>Fir Line Exterior Care</strong>
           </a>
@@ -326,8 +545,19 @@
     </div>
   </footer>
 
+  <a class="to-top to-top-desktop" href="#top" hidden>
+    <span class="visually-hidden">Back to top</span>
+    <span class="to-top-icon" aria-hidden="true"></span>
+  </a>
+
   <div class="mobile-cta">
-    <a class="btn btn-orange" href="sms:+15035197594">Text for a free quote</a>
+    <a class="to-top to-top-bar" href="#top" hidden>
+      <span class="visually-hidden">Back to top</span>
+      <span class="to-top-icon" aria-hidden="true"></span>
+    </a>
+    <a class="btn btn-outline" href="tel:+15035197594">Call</a>
+    <a class="btn btn-orange" href="sms:+15035197594">Text us</a>
   </div>
+  <script src="script.js"></script>
 </body>
 </html>
