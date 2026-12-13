@@ -166,12 +166,14 @@ a:hover { color: var(--orange-dark); }
 .btn:hover { text-decoration: none; }
 .btn:active { transform: translateY(1px); }
 
+/* Darkened from #fc5b01 so white button text meets WCAG AA contrast (4.5:1) */
 .btn-orange {
-  background: var(--orange);
+  background: #cc4800;
   color: var(--white);
-  border-color: var(--orange);
+  border-color: #cc4800;
 }
-.btn-orange:hover { background: var(--orange-dark); border-color: var(--orange-dark); color: var(--white); }
+.btn-orange:hover { background: #a83c00; border-color: #a83c00; color: var(--white); }
+.nav a.btn-orange, .nav a.btn-orange:hover { color: var(--white); }
 
 .btn-green {
   background: var(--green);
@@ -519,6 +521,7 @@ a:hover { color: var(--orange-dark); }
   text-decoration: none;
   font-weight: 700;
 }
+.footer-brand { min-height: 44px; }
 .footer-brand img { width: 36px; height: 36px; }
 .footer-brand:hover { color: var(--white); }
 .site-footer a { color: #e9f3ec; }
@@ -569,6 +572,7 @@ a:hover { color: var(--orange-dark); }
 .social-link {
   display: inline-flex;
   align-items: center;
+  min-height: 44px;
   gap: 0.45rem;
   padding: 0.4rem 0.9rem 0.4rem 0.7rem;
   border-radius: 999px;
